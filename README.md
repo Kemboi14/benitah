@@ -1,8 +1,8 @@
-# Benitar — Graduation
+# Benitah — Graduation
 
-A collection of photographs celebrating Benitar's graduation, November 2026.
+A collection of photographs celebrating Benitah's graduation, November 2026.
 
-**[View the website &rarr;](https://kemboi14.github.io/benitar/)**
+**[View the website &rarr;](https://kemboi14.github.io/benitah/)**
 
 This repository keeps the photos safe in one place, so the day is preserved and easy to share with family and friends.
 
@@ -10,7 +10,7 @@ This repository keeps the photos safe in one place, so the day is preserved and 
 
 | | |
 |---|---|
-| **Graduate** | Benitar |
+| **Graduate** | Benitah |
 | **Date** | November 2026 |
 | **Photos** | 56 |
 
@@ -40,15 +40,15 @@ Click any photo to open it at full size.
 Clone the full collection:
 
 ```sh
-gh repo clone Kemboi14/benitar
+gh repo clone Kemboi14/benitah
 ```
 
 Or use **Code → Download ZIP** on GitHub.
 
 ## Sharing
 
-These photos are shared publicly to celebrate the day. Please don't reuse them elsewhere without Benitar's permission.
+These photos are shared publicly to celebrate the day. Please don't reuse them elsewhere without Benitah's permission.
 
 ---
 
-Congratulations, Benitar. 🎓
+Congratulations, Benitah. 🎓
