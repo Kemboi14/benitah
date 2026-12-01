@@ -1,6 +1,8 @@
 # Benitar — Graduation
 
-A private collection of photographs celebrating Benitar's graduation, November 2026.
+A collection of photographs celebrating Benitar's graduation, November 2026.
+
+**[View the website &rarr;](https://kemboi14.github.io/benitar/)**
 
 This repository keeps the photos safe in one place, so the day is preserved and easy to share with family and friends.
 
@@ -43,9 +45,9 @@ gh repo clone Kemboi14/benitar
 
 Or use **Code → Download ZIP** on GitHub.
 
-## Privacy
+## Sharing
 
-This repository is private. Please don't repost these photos publicly without Benitar's permission.
+These photos are shared publicly to celebrate the day. Please don't reuse them elsewhere without Benitar's permission.
 
 ---
 
