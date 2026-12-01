@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benitah · Graduation 2026</title>
-<meta name="description" content="Benitah: General Science graduate in Chemistry and Mathematics. Portfolio.">
-<meta property="og:title" content="Benitah · Graduation 2026">
-<meta property="og:description" content="General Science graduate, Chemistry and Mathematics. Class of 2026.">
+<title>Benitah · Portfolio</title>
+<meta name="description" content="Portfolio: General Science graduate in Chemistry and Mathematics.">
+<meta property="og:title" content="Benitah · Portfolio">
+<meta property="og:description" content="General Science graduate, Chemistry and Mathematics.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1f3d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23c9a45c'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
+
 :root{
   --navy:#0f1f3d; --navy-2:#1a2f57; --ink:#14213d; --text:#3d4a63; --muted:#6b778c;
   --line:#e3e7ee; --bg:#f6f7f9; --white:#ffffff; --gold:#b8893b; --gold-soft:#f3ead8;
@@ -60,7 +61,7 @@ h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:600;line-height:1
 
 /* Facts */
 .facts{border-bottom:1px solid var(--line)}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts .wrap{display:grid;grid-template-columns:repeat(var(--n,4),1fr)}
 .fact{padding:28px 24px;border-right:1px solid var(--line)}
 .fact:last-child{border-right:0}
 .fact small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -145,145 +146,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 @media (max-width:520px){.nav ul li:not(:last-child){display:none}.wrap{padding:0 16px}section{padding:72px 0}.lb .prev,.lb .next{top:auto;bottom:16px;transform:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{scroll-behavior:auto;transition:none!important}}
+
+/* Projects & experience */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.proj{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.proj:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.proj img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.proj .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj .meta{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.proj h3{font-size:1.3rem}
+.proj .more{margin-top:auto;padding-top:8px;font-weight:600;font-size:.9rem;color:var(--navy);text-decoration:none}
+.proj .more:hover{text-decoration:underline}
+.timeline{display:grid;gap:18px}
+.job{display:grid;grid-template-columns:200px 1fr;gap:32px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px}
+.job .when{font:600 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.job h3{font-size:1.3rem}
+.job .org{color:var(--navy-2);font-weight:500;margin-top:2px}
+.job ul{margin-top:12px;padding-left:18px;display:grid;gap:6px}
+/* Contact */
+.contact-sec{background:var(--bg);border-top:1px solid var(--line)}
+.contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.contact a,.contact div{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.contact a:hover{border-color:#c5ccd8;box-shadow:var(--shadow)}
+.contact small{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.contact strong{color:var(--ink);font-weight:600;word-break:break-word}
+.edu + .edu{margin-top:18px}
+.avatar{width:96px;height:96px;border-radius:50%;margin-bottom:18px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line),var(--shadow);overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.empty{display:grid;place-items:center;background:linear-gradient(145deg,var(--navy),var(--navy-2));color:#c9a45c;font:600 2.6rem var(--serif)}
+.files{display:grid;gap:8px;margin-top:6px}
+.file{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:#fbfcfd;transition:border-color .2s,background .2s}
+.file:hover{border-color:#c5ccd8;background:#fff}
+.file .ext{flex:none;width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font:700 .66rem var(--sans);letter-spacing:.04em;color:#fff;background:var(--navy-2)}
+.file .ext.pdf{background:#b42318}.file .ext.doc{background:#1f5bb5}.file .ext.xls{background:#1f7a4d}.file .ext.ppt{background:#c4501b}.file .ext.img{background:#6b4fa3}.file .ext.link{background:var(--gold)}
+.file b{display:block;color:var(--ink);font-size:.92rem;font-weight:600;line-height:1.3}
+.file span{font-size:.78rem;color:var(--muted)}
+.edu .inst{color:var(--text);margin-top:2px}
+.loading{min-height:60vh;display:grid;place-items:center;color:var(--muted)}
+@media (max-width:900px){.job{grid-template-columns:1fr;gap:10px;padding:24px}}
 </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top"><i>B</i>Benitah</a>
-    <ul>
-      <li><a href="#profile">Profile</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#study">Areas of study</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-    </ul>
+    <a class="brand" href="#top"><i id="brandInitial">B</i><span id="brandName">Benitah</span></a>
+    <ul id="navLinks"></ul>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow">Portfolio &middot; Class of 2026</span>
-      <h1>Benitah</h1>
-      <p class="role">General Science Graduate &middot; Chemistry &amp; Mathematics</p>
-      <p class="intro">A science graduate trained in both the laboratory and the language of mathematics. Analytical, precise and methodical, bringing quantitative reasoning to chemical problems and scientific rigour to data.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#profile">View profile</a>
-        <a class="btn btn-secondary" href="#gallery">Graduation gallery</a>
-      </div>
-    </div>
-    <figure class="portrait rv">
-      <img src="WhatsApp%20Image%202026-11-25%20at%2021.34.18.jpeg" alt="Portrait of Benitah at her graduation">
-      <figcaption class="badge">
-        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path fill="#0f1f3d" d="M32 12 4 25l28 13 28-13z"/><path fill="#1a2f57" d="M15 31v10c0 5 7.6 8.5 17 8.5S49 46 49 41V31L32 39z"/><path d="M54 27v13" stroke="#b8893b" stroke-width="2.4"/><circle cx="54" cy="42" r="3" fill="#b8893b"/></svg>
-        <div><b>Graduated</b><span>November 2026</span></div>
-      </figcaption>
-    </figure>
-  </div>
-</header>
-
-<div class="facts">
-  <div class="wrap">
-    <div class="fact rv"><small>Degree</small><strong>General Science</strong></div>
-    <div class="fact rv"><small>Major</small><strong>Chemistry</strong></div>
-    <div class="fact rv"><small>Major</small><strong>Mathematics</strong></div>
-    <div class="fact rv"><small>Graduated</small><strong>November 2026</strong></div>
-  </div>
-</div>
-
-<section id="profile">
-  <div class="wrap">
-    <div class="profile">
-      <div class="rv">
-        <span class="eyebrow">Profile</span>
-        <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:10px 0 18px">Where the lab meets the numbers</h2>
-        <p>Benitah holds a degree in General Science with majors in Chemistry and Mathematics. The combination pairs hands-on experimental work with strong quantitative reasoning: designing measurements, analysing results, and explaining what the data shows.</p>
-        <p>She brings the habits both disciplines demand: careful method, attention to detail, and the persistence to work a problem through to a clear, defensible answer.</p>
-      </div>
-      <div class="strengths rv">
-        <div class="strength"><span class="n">01</span><div><b>Analytical thinking</b><span>Breaking complex problems into parts that can be measured, modelled and solved.</span></div></div>
-        <div class="strength"><span class="n">02</span><div><b>Quantitative skills</b><span>Statistics, calculation and data interpretation applied to real experimental results.</span></div></div>
-        <div class="strength"><span class="n">03</span><div><b>Laboratory practice</b><span>Methodical, safety-conscious bench work and accurate record-keeping.</span></div></div>
-        <div class="strength"><span class="n">04</span><div><b>Scientific communication</b><span>Clear reports that present methods, results and conclusions.</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="edu-sec" id="education">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">Education</span>
-      <h2>Academic background</h2>
-    </div>
-    <article class="edu rv">
-      <div class="when">Graduated<strong>November 2026</strong></div>
-      <div>
-        <h3>Bachelor&rsquo;s degree, General Science</h3>
-        <p class="deg">Majors: Chemistry &amp; Mathematics</p>
-        <p style="margin-top:14px">A broad scientific degree with depth in two complementary subjects: experimental chemistry and the mathematics behind measurement, modelling and analysis.</p>
-        <div class="tags"><span class="tag">Chemistry</span><span class="tag">Mathematics</span><span class="tag">Statistics</span><span class="tag">Laboratory methods</span><span class="tag">Data analysis</span><span class="tag">Scientific writing</span></div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="study">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">Areas of study</span>
-      <h2>Chemistry and Mathematics</h2>
-      <p>Core areas covered across the two majors of her General Science degree.</p>
-    </div>
-    <div class="disc">
-      <article class="card rv">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b8893b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12"/></svg></div>
-        <h3>Mathematics</h3>
-        <p>The quantitative foundation: structure, proof and modelling.</p>
-        <ul><li>Calculus and differential equations</li><li>Linear algebra</li><li>Probability and statistics</li><li>Mathematical modelling and proof</li></ul>
-        <p class="formula">e<sup>i&pi;</sup> + 1 = 0</p>
-        <svg class="motif" width="260" height="160" viewBox="0 0 260 160" fill="none" stroke="#0f1f3d" stroke-width="2" aria-hidden="true"><path d="M0 80h260M20 0v160"/><path d="M20 80c20-60 40-60 60 0s40 60 60 0 40-60 60 0 40 60 60 0"/></svg>
-      </article>
-      <article class="card rv">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b8893b" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><circle cx="12" cy="12" r="3.6"/></svg></div>
-        <h3>Chemistry</h3>
-        <p>How matter is built and how it reacts, in theory and at the bench.</p>
-        <ul><li>Organic, inorganic and physical chemistry</li><li>Analytical chemistry and quantitative analysis</li><li>Laboratory technique and safety</li><li>Scientific reporting and data interpretation</li></ul>
-        <p class="formula">2H<sub>2</sub> + O<sub>2</sub> &rarr; 2H<sub>2</sub>O</p>
-        <svg class="motif" width="220" height="200" viewBox="0 0 220 200" fill="none" stroke="#0f1f3d" stroke-width="2" aria-hidden="true"><path d="M110 20l70 40v80l-70 40-70-40V60z"/><path d="M110 40l52 30v60l-52 30-52-30V70z"/><path d="M180 60l30-18M40 60L10 42M110 180v20"/></svg>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="gallery-sec" id="gallery">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">Gallery</span>
-      <h2>Graduation, November 2026</h2>
-      <p>Select any photo to view it full screen. Use the arrow keys or swipe to move between photos.</p>
-    </div>
-    <div class="gallery" id="grid"></div>
-  </div>
-</section>
-
-<section id="note">
-  <div class="wrap">
-    <div class="note rv">
-      <div class="mark" aria-hidden="true">&ldquo;</div>
-      <div>
-        <h2>To my little mathematician</h2>
-        <p>You worked for every bit of this, and I got to watch you do it: the late nights, the problem sets, the lab reports. Congratulations, Benitah. I&rsquo;m proud of you, today and always.</p>
-        <p class="sig">Nick</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap"><span>Benitah &middot; General Science, Chemistry &amp; Mathematics &middot; Class of 2026</span><span>Photos shared with love. Please don&rsquo;t reuse without permission.</span></div>
-</footer>
+<main id="app"><div class="loading">Loading&hellip;</div></main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="play" id="lbPlay" type="button">Slideshow</button>
@@ -295,34 +207,185 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div>
 
 <script>
-const PHOTOS = ["WhatsApp Image 2026-11-24 at 20.54.45.jpeg", "WhatsApp Image 2026-11-24 at 20.55.28.jpeg", "WhatsApp Image 2026-11-24 at 21.13.39.jpeg", "WhatsApp Image 2026-11-25 at 21.32.16.jpeg", "WhatsApp Image 2026-11-25 at 21.32.22.jpeg", "WhatsApp Image 2026-11-25 at 21.34.18.jpeg", "WhatsApp Image 2026-11-25 at 21.37.42.jpeg", "WhatsApp Image 2026-11-25 at 21.38.05.jpeg", "WhatsApp Image 2026-11-25 at 21.39.03.jpeg", "WhatsApp Image 2026-11-25 at 21.47.10.jpeg", "WhatsApp Image 2026-11-25 at 21.47.13.jpeg", "WhatsApp Image 2026-11-25 at 21.47.18.jpeg", "WhatsApp Image 2026-11-25 at 21.47.19.jpeg", "WhatsApp Image 2026-11-25 at 21.47.21.jpeg", "WhatsApp Image 2026-11-25 at 21.47.23.jpeg", "WhatsApp Image 2026-11-25 at 21.47.36.jpeg", "WhatsApp Image 2026-11-25 at 21.47.37 (1).jpeg", "WhatsApp Image 2026-11-25 at 21.47.37.jpeg", "WhatsApp Image 2026-11-25 at 21.47.38 (1).jpeg", "WhatsApp Image 2026-11-25 at 21.47.38.jpeg", "WhatsApp Image 2026-11-25 at 21.47.39 (1).jpeg", "WhatsApp Image 2026-11-25 at 21.47.39.jpeg", "WhatsApp Image 2026-11-25 at 21.47.43.jpeg", "WhatsApp Image 2026-11-25 at 21.47.45.jpeg", "WhatsApp Image 2026-11-25 at 21.47.47 (1).jpeg", "WhatsApp Image 2026-11-25 at 21.47.47.jpeg", "WhatsApp Image 2026-11-25 at 21.47.48.jpeg", "WhatsApp Image 2026-11-25 at 21.47.51.jpeg", "WhatsApp Image 2026-11-25 at 21.47.54.jpeg", "WhatsApp Image 2026-11-25 at 21.47.55 (1).jpeg", "WhatsApp Image 2026-11-25 at 21.47.55.jpeg", "WhatsApp Image 2026-11-25 at 21.47.57.jpeg", "WhatsApp Image 2026-11-25 at 21.48.05.jpeg", "WhatsApp Image 2026-11-25 at 21.48.06.jpeg", "WhatsApp Image 2026-11-25 at 21.48.07.jpeg", "WhatsApp Image 2026-11-25 at 21.48.08 (1).jpeg", "WhatsApp Image 2026-11-25 at 21.48.08.jpeg", "WhatsApp Image 2026-11-25 at 21.48.09 (1).jpeg", "WhatsApp Image 2026-11-25 at 21.48.09 (2).jpeg", "WhatsApp Image 2026-11-25 at 21.48.09.jpeg", "WhatsApp Image 2026-11-25 at 21.48.10 (1).jpeg", "WhatsApp Image 2026-11-25 at 21.48.10 (2).jpeg", "WhatsApp Image 2026-11-25 at 21.48.10 (3).jpeg", "WhatsApp Image 2026-11-25 at 21.48.10.jpeg", "WhatsApp Image 2026-11-25 at 21.48.11.jpeg", "WhatsApp Image 2026-11-25 at 21.48.12.jpeg", "WhatsApp Image 2026-11-26 at 22.51.06.jpeg", "WhatsApp Image 2026-11-26 at 22.51.07 (1).jpeg", "WhatsApp Image 2026-11-26 at 22.51.07.jpeg", "WhatsApp Image 2026-11-26 at 22.51.08.jpeg", "WhatsApp Image 2026-11-26 at 22.51.09.jpeg", "WhatsApp Image 2026-11-26 at 22.51.12.jpeg", "WhatsApp Image 2026-11-26 at 22.51.13 (1).jpeg", "WhatsApp Image 2026-11-26 at 22.51.13.jpeg", "WhatsApp Image 2026-11-26 at 22.51.14 (1).jpeg", "WhatsApp Image 2026-11-26 at 22.51.14.jpeg"];
-const src = f => encodeURIComponent(f);
+/* Everything on this page comes from content.json. Edit it with admin.html. */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const has = v => Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+const url = p => /^https?:\/\//.test(p) ? p : p.split("/").map(encodeURIComponent).join("/");
+/* Formula shorthand: x^{2} -> superscript, H_{2} -> subscript */
+const formula = s => esc(s).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>");
+const ICONS = {
+  math: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b8893b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12"/></svg>',
+  chem: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b8893b" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><circle cx="12" cy="12" r="3.6"/></svg>',
+  physics: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b8893b" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>',
+  bio: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b8893b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12s-10 0-10 6M17 3c0 6-10 6-10 12s10 0 10 6M8 7h8M8 17h8"/></svg>',
+  data: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b8893b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+};
+const MOTIFS = {
+  math: '<svg class="motif" width="260" height="160" viewBox="0 0 260 160" fill="none" stroke="#0f1f3d" stroke-width="2" aria-hidden="true"><path d="M0 80h260M20 0v160"/><path d="M20 80c20-60 40-60 60 0s40 60 60 0 40-60 60 0 40 60 60 0"/></svg>',
+  chem: '<svg class="motif" width="220" height="200" viewBox="0 0 220 200" fill="none" stroke="#0f1f3d" stroke-width="2" aria-hidden="true"><path d="M110 20l70 40v80l-70 40-70-40V60z"/><path d="M110 40l52 30v60l-52 30-52-30V70z"/><path d="M180 60l30-18M40 60L10 42M110 180v20"/></svg>'
+};
+const CAP = '<svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path fill="#0f1f3d" d="M32 12 4 25l28 13 28-13z"/><path fill="#1a2f57" d="M15 31v10c0 5 7.6 8.5 17 8.5S49 46 49 41V31L32 39z"/><path d="M54 27v13" stroke="#b8893b" stroke-width="2.4"/><circle cx="54" cy="42" r="3" fill="#b8893b"/></svg>';
 
-/* Reveal on scroll */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { rootMargin: "0px 0px -6% 0px" });
+let PHOTOS = [];
+const KINDS = { pdf: ["PDF", "pdf"], doc: ["DOC", "doc"], docx: ["DOCX", "doc"], odt: ["ODT", "doc"], rtf: ["RTF", "doc"], txt: ["TXT", "doc"],
+  xls: ["XLS", "xls"], xlsx: ["XLSX", "xls"], csv: ["CSV", "xls"], ods: ["ODS", "xls"], ppt: ["PPT", "ppt"], pptx: ["PPTX", "ppt"], odp: ["ODP", "ppt"],
+  jpg: ["JPG", "img"], jpeg: ["JPG", "img"], png: ["PNG", "img"], webp: ["WEBP", "img"], gif: ["GIF", "img"], zip: ["ZIP", ""] };
+const size = b => !b ? "" : b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`;
+function files(list) {
+  const items = (list || []).filter(a => has(a.path) || has(a.url));
+  if (!items.length) return "";
+  return `<div class="files">${items.map(a => {
+    const href = a.path ? url(a.path) : a.url;
+    const ext = (a.path || "").split(".").pop().toLowerCase();
+    const [label, cls] = a.path ? (KINDS[ext] || [ext.toUpperCase().slice(0, 4) || "FILE", ""]) : ["LINK", "link"];
+    const detail = a.path ? [label, size(a.size)].filter(Boolean).join(" · ") : "Opens in a new tab";
+    return `<a class="file" href="${esc(href)}" target="_blank" rel="noopener" ${a.path ? "download" : ""}><span class="ext ${cls}">${esc(label)}</span>
+      <span style="min-width:0"><b>${esc(a.name || "Attachment")}</b><span>${esc(detail)}</span></span></a>`;
+  }).join("")}</div>`;
+}
 
-/* Gallery */
-const grid = document.getElementById("grid");
-PHOTOS.forEach((f, i) => {
-  const a = document.createElement("a");
-  a.className = "tile rv"; a.href = src(f); a.style.transitionDelay = `${(i % 4) * 60}ms`;
-  a.innerHTML = `<img src="${src(f)}" alt="Graduation photo ${i + 1} of ${PHOTOS.length}" loading="lazy" decoding="async">`;
-  a.addEventListener("click", e => { e.preventDefault(); open(i); });
-  grid.appendChild(a);
-});
-document.querySelectorAll(".rv").forEach(el => io.observe(el));
+function render(c) {
+  const nav = [], out = [];
+  document.title = `${c.name} · Portfolio`;
+  document.getElementById("brandName").textContent = c.name;
+  document.getElementById("brandInitial").textContent = (c.name || "B").trim()[0];
+
+  out.push(`<header class="hero" id="top"><div class="wrap">
+    <div class="rv">
+      ${has(c.eyebrow) ? `<span class="eyebrow">${esc(c.eyebrow)}</span>` : ""}
+      <h1>${esc(c.name)}</h1>
+      ${has(c.title) ? `<p class="role">${esc(c.title)}</p>` : ""}
+      ${has(c.summary) ? `<p class="intro">${esc(c.summary)}</p>` : ""}
+      <div class="cta">
+        <a class="btn btn-primary" href="#profile">View profile</a>
+        ${has(c.contact && Object.values(c.contact).join("")) ? `<a class="btn btn-secondary" href="#contact">Get in touch</a>` : has(c.gallery?.photos) ? `<a class="btn btn-secondary" href="#gallery">Graduation gallery</a>` : ""}
+      </div>
+    </div>
+    ${has(c.portrait) ? `<figure class="portrait rv"><img src="${url(c.portrait)}" alt="Portrait of ${esc(c.name)}">
+      ${has(c.badge?.title) ? `<figcaption class="badge">${CAP}<div><b>${esc(c.badge.title)}</b><span>${esc(c.badge.text)}</span></div></figcaption>` : ""}</figure>` : ""}
+  </div></header>`);
+
+  if (has(c.facts)) out.push(`<div class="facts"><div class="wrap" style="--n:${Math.min(c.facts.length, 4)}">${
+    c.facts.map(f => `<div class="fact rv"><small>${esc(f.label)}</small><strong>${esc(f.value)}</strong></div>`).join("")}</div></div>`);
+
+  if (has(c.profile?.paragraphs) || has(c.strengths)) {
+    nav.push(["profile", "Profile"]);
+    out.push(`<section id="profile"><div class="wrap"><div class="profile">
+      <div class="rv">
+        ${has(c.profilePhoto)
+          ? `<div class="avatar"><img src="${url(c.profilePhoto)}" alt="Profile photo of ${esc(c.name)}"></div>`
+          : `<div class="avatar empty" role="img" aria-label="${esc(c.name)}">${esc((c.name || "B").trim()[0])}</div>`}
+        <span class="eyebrow">Profile</span>
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:10px 0 18px">${esc(c.profile?.heading)}</h2>
+        ${(c.profile?.paragraphs || []).filter(has).map(p => `<p>${esc(p)}</p>`).join("")}</div>
+      <div class="strengths rv">${(c.strengths || []).map((s, i) =>
+        `<div class="strength"><span class="n">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(s.title)}</b><span>${esc(s.text)}</span></div></div>`).join("")}</div>
+    </div></div></section>`);
+  }
+
+  if (has(c.education)) {
+    nav.push(["education", "Education"]);
+    out.push(`<section class="edu-sec" id="education"><div class="wrap">
+      <div class="head rv"><span class="eyebrow">Education</span><h2>Academic background</h2></div>
+      ${c.education.map(e => `<article class="edu rv">
+        <div class="when">${esc(e.label)}<strong>${esc(e.date)}</strong></div>
+        <div><h3>${esc(e.degree)}</h3>
+          ${has(e.institution) ? `<p class="inst">${esc(e.institution)}</p>` : ""}
+          ${has(e.detail) ? `<p class="deg">${esc(e.detail)}</p>` : ""}
+          ${has(e.description) ? `<p style="margin-top:14px">${esc(e.description)}</p>` : ""}
+          ${has(e.tags) ? `<div class="tags">${e.tags.filter(has).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+        </div></article>`).join("")}
+    </div></section>`);
+  }
+
+  if (has(c.experience)) {
+    nav.push(["experience", "Experience"]);
+    out.push(`<section id="experience"><div class="wrap">
+      <div class="head rv"><span class="eyebrow">Experience</span><h2>Experience</h2></div>
+      <div class="timeline">${c.experience.map(x => `<article class="job rv">
+        <div class="when">${esc(x.period)}</div>
+        <div><h3>${esc(x.role)}</h3>${has(x.organisation) ? `<p class="org">${esc(x.organisation)}</p>` : ""}
+          ${has(x.description) ? `<p style="margin-top:10px">${esc(x.description)}</p>` : ""}
+          ${has(x.highlights) ? `<ul>${x.highlights.filter(has).map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+          ${files(x.attachments) ? `<div style="margin-top:14px;max-width:520px">${files(x.attachments)}</div>` : ""}</div>
+      </article>`).join("")}</div></div></section>`);
+  }
+
+  if (has(c.projects)) {
+    nav.push(["projects", "Projects"]);
+    out.push(`<section id="projects" class="${has(c.experience) ? "edu-sec" : ""}"><div class="wrap">
+      <div class="head rv"><span class="eyebrow">Projects</span><h2>Selected projects</h2></div>
+      <div class="cards">${c.projects.map(p => `<article class="proj rv">
+        ${has(p.image) ? `<img src="${url(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ""}
+        <div class="body">${has(p.period) ? `<span class="meta">${esc(p.period)}</span>` : ""}
+          <h3>${esc(p.title)}</h3>${has(p.description) ? `<p>${esc(p.description)}</p>` : ""}
+          ${has(p.tags) ? `<div class="tags" style="margin-top:4px">${p.tags.filter(has).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+          ${files(p.attachments)}
+          ${has(p.link) ? `<a class="more" href="${esc(p.link)}" target="_blank" rel="noopener">View project &rarr;</a>` : ""}</div>
+      </article>`).join("")}</div></div></section>`);
+  }
+
+  if (has(c.study)) {
+    nav.push(["study", "Areas of study"]);
+    out.push(`<section id="study"><div class="wrap">
+      <div class="head rv"><span class="eyebrow">Areas of study</span><h2>${esc(c.study.map(s => s.title).join(" and "))}</h2></div>
+      <div class="disc">${c.study.map(s => `<article class="card rv">
+        <div class="icon">${ICONS[s.icon] || ICONS.data}</div><h3>${esc(s.title)}</h3>
+        ${has(s.summary) ? `<p>${esc(s.summary)}</p>` : ""}
+        ${has(s.items) ? `<ul>${s.items.filter(has).map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+        ${has(s.formula) ? `<p class="formula">${formula(s.formula)}</p>` : ""}
+        ${MOTIFS[s.icon] || ""}</article>`).join("")}</div></div></section>`);
+  }
+
+  PHOTOS = (c.gallery?.photos || []).filter(has);
+  if (PHOTOS.length) {
+    nav.push(["gallery", "Gallery"]);
+    out.push(`<section class="gallery-sec" id="gallery"><div class="wrap">
+      <div class="head rv"><span class="eyebrow">Gallery</span><h2>${esc(c.gallery.title)}</h2>${has(c.gallery.intro) ? `<p>${esc(c.gallery.intro)}</p>` : ""}</div>
+      <div class="gallery">${PHOTOS.map((f, i) => `<a class="tile rv" href="${url(f)}" data-i="${i}" style="transition-delay:${(i % 4) * 60}ms">
+        <img src="${url(f)}" alt="Photo ${i + 1} of ${PHOTOS.length}" loading="lazy" decoding="async"></a>`).join("")}</div>
+    </div></section>`);
+  }
+
+  const ct = c.contact || {};
+  const links = [
+    has(ct.email) && ["Email", ct.email, `mailto:${ct.email}`],
+    has(ct.phone) && ["Phone", ct.phone, `tel:${ct.phone.replace(/\s+/g, "")}`],
+    has(ct.linkedin) && ["LinkedIn", ct.linkedin.replace(/^https?:\/\/(www\.)?/, ""), /^https?:/.test(ct.linkedin) ? ct.linkedin : `https://${ct.linkedin}`],
+    has(ct.cv) && ["CV", "Download CV", url(ct.cv)],
+    has(ct.location) && ["Location", ct.location, null]
+  ].filter(Boolean);
+  if (links.length) {
+    nav.push(["contact", "Contact"]);
+    out.push(`<section class="contact-sec" id="contact"><div class="wrap">
+      <div class="head rv"><span class="eyebrow">Contact</span><h2>Get in touch</h2><p>Open to opportunities, collaborations and conversations.</p></div>
+      <div class="contact">${links.map(([k, v, href]) => href
+        ? `<a class="rv" href="${esc(href)}" ${/^https?:/.test(href) ? 'target="_blank" rel="noopener"' : ""}><small>${k}</small><strong>${esc(v)}</strong></a>`
+        : `<div class="rv"><small>${k}</small><strong>${esc(v)}</strong></div>`).join("")}</div>
+    </div></section>`);
+  }
+
+  if (c.note?.show && has(c.note.text)) out.push(`<section id="note"><div class="wrap"><div class="note rv">
+    <div class="mark" aria-hidden="true">&ldquo;</div>
+    <div><h2>${esc(c.note.heading)}</h2><p>${esc(c.note.text)}</p>${has(c.note.signature) ? `<p class="sig">${esc(c.note.signature)}</p>` : ""}</div>
+  </div></div></section>`);
+
+  out.push(`<footer><div class="wrap"><span>${esc([c.name, c.title].filter(has).join(" · "))}</span><span>${esc(c.footer)}</span></div></footer>`);
+
+  document.getElementById("app").innerHTML = out.join("");
+  document.getElementById("navLinks").innerHTML = nav.map(([id, label]) => `<li><a href="#${id}">${label}</a></li>`).join("");
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+  document.querySelectorAll(".tile").forEach(a => a.addEventListener("click", e => { e.preventDefault(); open(+a.dataset.i); }));
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
 
 /* Lightbox */
 const lb = document.getElementById("lb"), img = document.getElementById("lbImg"), count = document.getElementById("lbCount"), playBtn = document.getElementById("lbPlay");
 let cur = 0, timer = null, lastFocus = null;
-function show(i) {
-  cur = (i + PHOTOS.length) % PHOTOS.length;
-  img.src = src(PHOTOS[cur]); img.alt = `Graduation photo ${cur + 1} of ${PHOTOS.length}`;
-  count.textContent = `${cur + 1} / ${PHOTOS.length}`;
-  new Image().src = src(PHOTOS[(cur + 1) % PHOTOS.length]);
-}
+function show(i) { cur = (i + PHOTOS.length) % PHOTOS.length; img.src = url(PHOTOS[cur]); img.alt = `Photo ${cur + 1} of ${PHOTOS.length}`;
+  count.textContent = `${cur + 1} / ${PHOTOS.length}`; new Image().src = url(PHOTOS[(cur + 1) % PHOTOS.length]); }
 function open(i) { lastFocus = document.activeElement; show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus(); }
 function close() { lb.classList.remove("open"); document.body.style.overflow = ""; stop(); lastFocus && lastFocus.focus(); }
 function stop() { clearInterval(timer); timer = null; playBtn.textContent = "Slideshow"; }
@@ -332,13 +395,16 @@ document.getElementById("lbPrev").onclick = () => show(cur - 1);
 document.getElementById("lbClose").onclick = close;
 playBtn.onclick = play;
 lb.addEventListener("click", e => { if (e.target === lb) close(); });
-addEventListener("keydown", e => {
-  if (!lb.classList.contains("open")) return;
-  if (e.key === "Escape") close(); else if (e.key === "ArrowRight") show(cur + 1); else if (e.key === "ArrowLeft") show(cur - 1);
-});
+addEventListener("keydown", e => { if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") close(); else if (e.key === "ArrowRight") show(cur + 1); else if (e.key === "ArrowLeft") show(cur - 1); });
 let sx = null;
 lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
 lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+
+fetch("content.json", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(() => { document.getElementById("app").innerHTML = '<div class="loading">This page could not load its content. Please refresh.</div>'; });
 </script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 A collection of photographs celebrating Benitah's graduation, November 2026.
 
-**[View the website &rarr;](https://kemboi14.github.io/benitah/)**
+**[View the portfolio &rarr;](https://kemboi14.github.io/benitah/)** · [Edit it](https://kemboi14.github.io/benitah/admin.html) ([how](EDITING.md))
 
 This repository keeps the photos safe in one place, so the day is preserved and easy to share with family and friends.
 

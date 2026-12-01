@@ -1,0 +1,177 @@
+{
+  "name": "Benitah",
+  "eyebrow": "Portfolio · Class of 2026",
+  "title": "General Science Graduate · Chemistry & Mathematics",
+  "summary": "A science graduate trained in both the laboratory and the language of mathematics. Analytical, precise and methodical, bringing quantitative reasoning to chemical problems and scientific rigour to data.",
+  "portrait": "WhatsApp Image 2026-11-25 at 21.34.18.jpeg",
+  "profilePhoto": "",
+  "badge": {
+    "title": "Graduated",
+    "text": "November 2026"
+  },
+  "facts": [
+    {
+      "label": "Degree",
+      "value": "General Science"
+    },
+    {
+      "label": "Major",
+      "value": "Chemistry"
+    },
+    {
+      "label": "Major",
+      "value": "Mathematics"
+    },
+    {
+      "label": "Graduated",
+      "value": "November 2026"
+    }
+  ],
+  "profile": {
+    "heading": "Where the lab meets the numbers",
+    "paragraphs": [
+      "Benitah holds a degree in General Science with majors in Chemistry and Mathematics. The combination pairs hands-on experimental work with strong quantitative reasoning: designing measurements, analysing results, and explaining what the data shows.",
+      "She brings the habits both disciplines demand: careful method, attention to detail, and the persistence to work a problem through to a clear, defensible answer."
+    ]
+  },
+  "strengths": [
+    {
+      "title": "Analytical thinking",
+      "text": "Breaking complex problems into parts that can be measured, modelled and solved."
+    },
+    {
+      "title": "Quantitative skills",
+      "text": "Statistics, calculation and data interpretation applied to real experimental results."
+    },
+    {
+      "title": "Laboratory practice",
+      "text": "Methodical, safety-conscious bench work and accurate record-keeping."
+    },
+    {
+      "title": "Scientific communication",
+      "text": "Clear reports that present methods, results and conclusions."
+    }
+  ],
+  "education": [
+    {
+      "label": "Graduated",
+      "date": "November 2026",
+      "degree": "Bachelor's degree, General Science",
+      "institution": "",
+      "detail": "Majors: Chemistry & Mathematics",
+      "description": "A broad scientific degree with depth in two complementary subjects: experimental chemistry and the mathematics behind measurement, modelling and analysis.",
+      "tags": [
+        "Chemistry",
+        "Mathematics",
+        "Statistics",
+        "Laboratory methods",
+        "Data analysis",
+        "Scientific writing"
+      ]
+    }
+  ],
+  "study": [
+    {
+      "title": "Mathematics",
+      "icon": "math",
+      "summary": "The quantitative foundation: structure, proof and modelling.",
+      "items": [
+        "Calculus and differential equations",
+        "Linear algebra",
+        "Probability and statistics",
+        "Mathematical modelling and proof"
+      ],
+      "formula": "e^{iπ} + 1 = 0"
+    },
+    {
+      "title": "Chemistry",
+      "icon": "chem",
+      "summary": "How matter is built and how it reacts, in theory and at the bench.",
+      "items": [
+        "Organic, inorganic and physical chemistry",
+        "Analytical chemistry and quantitative analysis",
+        "Laboratory technique and safety",
+        "Scientific reporting and data interpretation"
+      ],
+      "formula": "2H_{2} + O_{2} → 2H_{2}O"
+    }
+  ],
+  "projects": [],
+  "experience": [],
+  "contact": {
+    "email": "",
+    "phone": "",
+    "linkedin": "",
+    "location": "",
+    "cv": ""
+  },
+  "gallery": {
+    "title": "Graduation, November 2026",
+    "intro": "Select any photo to view it full screen. Use the arrow keys or swipe to move between photos.",
+    "photos": [
+      "WhatsApp Image 2026-11-24 at 20.54.45.jpeg",
+      "WhatsApp Image 2026-11-24 at 20.55.28.jpeg",
+      "WhatsApp Image 2026-11-24 at 21.13.39.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.32.16.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.32.22.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.34.18.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.37.42.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.38.05.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.39.03.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.10.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.13.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.18.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.19.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.21.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.23.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.36.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.37 (1).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.37.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.38 (1).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.38.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.39 (1).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.39.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.43.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.45.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.47 (1).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.47.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.48.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.51.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.54.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.55 (1).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.55.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.47.57.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.05.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.06.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.07.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.08 (1).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.08.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.09 (1).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.09 (2).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.09.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.10 (1).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.10 (2).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.10 (3).jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.10.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.11.jpeg",
+      "WhatsApp Image 2026-11-25 at 21.48.12.jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.06.jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.07 (1).jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.07.jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.08.jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.09.jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.12.jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.13 (1).jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.13.jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.14 (1).jpeg",
+      "WhatsApp Image 2026-11-26 at 22.51.14.jpeg"
+    ]
+  },
+  "note": {
+    "show": true,
+    "heading": "To my little mathematician",
+    "text": "You worked for every bit of this, and I got to watch you do it: the late nights, the problem sets, the lab reports. Congratulations, Benitah. I'm proud of you, today and always.",
+    "signature": "Nick"
+  },
+  "footer": "Photos shared with love. Please don't reuse without permission."
+}

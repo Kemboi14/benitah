@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Edit portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1f3d;--ink:#14213d;--text:#3d4a63;--muted:#6b778c;--line:#e3e7ee;--bg:#f6f7f9;--gold:#b8893b;--ok:#1f7a4d;--err:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 "Inter",system-ui,sans-serif;color:var(--text);background:var(--bg)}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+header .in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.05rem;color:var(--ink);margin-right:auto}
+main{max-width:980px;margin:0 auto;padding:24px 20px 120px}
+.btn{font:600 .9rem "Inter",sans-serif;border-radius:9px;padding:9px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:#c5ccd8}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:disabled{opacity:.5;cursor:default}
+.btn.small{padding:5px 10px;font-size:.8rem}
+.btn.danger{color:var(--err)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+.panel > summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.panel > summary::-webkit-details-marker{display:none}
+.panel > summary::after{content:"+";font-size:1.3rem;color:var(--muted)}
+.panel[open] > summary::after{content:"−"}
+.panel > summary span{font-weight:400;color:var(--muted);font-size:.85rem;margin-left:8px}
+.panel .body{padding:4px 20px 20px;display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:.85rem;color:var(--ink)}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=url],input[type=password],textarea,select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 12px;width:100%;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid #c9d4e8;border-color:#9fb0cf}
+textarea{min-height:90px;resize:vertical}
+.item{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;background:#fcfcfd}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item-head b{color:var(--ink)}
+.item-head .tools{display:flex;gap:6px}
+.list{display:grid;gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.img-field{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.img-field img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.photo{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg);aspect-ratio:3/4}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .tools{position:absolute;inset:auto 4px 4px 4px;display:flex;justify-content:space-between;gap:4px}
+.photo button{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:7px;font:600 .75rem "Inter";padding:3px 7px;cursor:pointer}
+.photo.cover::after{content:"Portrait";position:absolute;top:6px;left:6px;background:var(--navy);color:#fff;font-size:.7rem;font-weight:600;padding:2px 7px;border-radius:6px}
+.hint{font-size:.85rem;color:var(--muted)}
+.status{font-size:.85rem}
+.status.ok{color:var(--ok)} .status.err{color:var(--err)}
+.login{max-width:520px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;gap:16px}
+.login h2{color:var(--ink);font-size:1.4rem}
+.login ol{padding-left:18px;display:grid;gap:6px;font-size:.92rem}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.pending{outline:2px dashed var(--gold);outline-offset:-2px}
+@media (max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Edit portfolio</h1>
+  <span class="status" id="status"></span>
+  <a class="btn" href="./" target="_blank" rel="noopener">View site</a>
+  <button class="btn primary" id="save" disabled>Save changes</button>
+  <button class="btn" id="logout" hidden>Sign out</button>
+</div></header>
+
+<main id="main"></main>
+
+<script>
+/* ---------- Repo detection: <owner>.github.io/<repo>/admin.html ---------- */
+const OWNER = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "Kemboi14";
+const REPO = location.hostname.endsWith(".github.io") ? location.pathname.split("/").filter(Boolean)[0] : "benitah";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const TOKEN_KEY = "portfolio-editor-token";
+
+let token = null, content = null, sha = null, dirty = false;
+const uploads = new Map();   // path -> base64 (new images, uploaded on save)
+const previews = new Map();  // path -> object URL for showing new images before save
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const imgSrc = p => previews.get(p) || (/^https?:/.test(p) ? p : "./" + p.split("/").map(encodeURIComponent).join("/"));
+function status(msg, kind = "") { const s = $("#status"); s.textContent = msg; s.className = "status " + kind; }
+function markDirty() { dirty = true; $("#save").disabled = false; status("Unsaved changes"); }
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- GitHub API ---------- */
+async function gh(path, opts = {}) {
+  const r = await fetch(API + path, { ...opts, headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", ...(opts.headers || {}) } });
+  if (!r.ok) { const body = await r.json().catch(() => ({})); const err = new Error(body.message || r.statusText); err.status = r.status; throw err; }
+  return r.json();
+}
+const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+
+/* ---------- Sign in ---------- */
+function showLogin(error = "") {
+  $("#logout").hidden = true; $("#save").disabled = true;
+  $("#main").innerHTML = `<div class="login">
+    <h2>Sign in to edit</h2>
+    <p class="hint">Changes are saved to GitHub (${esc(OWNER)}/${esc(REPO)}) and appear on the site about a minute later.</p>
+    <label class="f">GitHub access token <small>Starts with ghp_ or github_pat_. See the guide below.</small>
+      <input type="password" id="tok" autocomplete="off" spellcheck="false"></label>
+    <label class="check"><input type="checkbox" id="remember" checked> Keep me signed in on this device</label>
+    <button class="btn primary" id="signin">Sign in</button>
+    ${error ? `<p class="status err">${esc(error)}</p>` : ""}
+    <details><summary class="hint" style="cursor:pointer">How do I get a token?</summary>
+      <ol style="margin-top:10px">
+        <li>Ask the site owner to add your GitHub account as a collaborator, then accept the invitation from your email.</li>
+        <li>On GitHub open <b>Settings → Developer settings → Personal access tokens → Tokens (classic)</b>.</li>
+        <li>Choose <b>Generate new token (classic)</b>, give it a name, tick only <b>public_repo</b>, and create it.</li>
+        <li>Copy the token and paste it above. Treat it like a password.</li>
+      </ol></details>
+  </div>`;
+  $("#signin").onclick = async () => {
+    token = $("#tok").value.trim(); if (!token) return;
+    const store = $("#remember").checked ? localStorage : sessionStorage;  // read before load() replaces the form
+    try { await load(); store.setItem(TOKEN_KEY, token); }
+    catch (e) { token = null; showLogin(e.status === 401 ? "That token was not accepted." : e.message); }
+  };
+}
+
+async function load() {
+  status("Loading…");
+  const repo = await gh("");
+  if (!repo.permissions || !repo.permissions.push) throw new Error("This account can view the site but cannot edit it. Ask the owner to add you as a collaborator.");
+  const file = await gh(`/contents/content.json?ref=${repo.default_branch}`);
+  sha = file.sha; content = JSON.parse(unb64(file.content));
+  dirty = false; uploads.clear(); previews.clear();
+  $("#logout").hidden = false; $("#save").disabled = true;
+  build(); status("Up to date", "ok");
+}
+
+/* ---------- Form building ---------- */
+function text(obj, key, label, opts = {}) {
+  const el = document.createElement("label"); el.className = "f";
+  el.innerHTML = `${esc(label)}${opts.hint ? ` <small>${esc(opts.hint)}</small>` : ""}`;
+  const input = document.createElement(opts.long ? "textarea" : "input");
+  if (!opts.long) input.type = opts.type || "text";
+  input.value = obj[key] ?? ""; if (opts.placeholder) input.placeholder = opts.placeholder;
+  input.oninput = () => { obj[key] = input.value; markDirty(); };
+  el.appendChild(input); return el;
+}
+function lines(obj, key, label, hint = "One per line") {
+  const el = text({ v: (obj[key] || []).join("\n") }, "v", label, { long: true, hint });
+  const ta = $("textarea", el); ta.oninput = () => { obj[key] = ta.value.split("\n").map(s => s.trim()).filter(Boolean); markDirty(); };
+  return el;
+}
+function select(obj, key, label, options) {
+  const el = document.createElement("label"); el.className = "f"; el.textContent = label;
+  const s = document.createElement("select");
+  options.forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; s.appendChild(o); });
+  s.value = obj[key] || options[0][0]; s.onchange = () => { obj[key] = s.value; markDirty(); };
+  el.appendChild(s); return el;
+}
+function row(...els) { const d = document.createElement("div"); d.className = "row2"; els.forEach(e => d.appendChild(e)); return d; }
+
+function image(obj, key, label) {
+  const el = document.createElement("div"); el.className = "f";
+  el.innerHTML = `<label class="f" style="margin:0">${esc(label)} <small>JPG or PNG; large photos are resized automatically</small></label>`;
+  const wrap = document.createElement("div"); wrap.className = "img-field";
+  const draw = () => {
+    wrap.innerHTML = (obj[key] ? `<img src="${imgSrc(obj[key])}" alt="">` : "") +
+      `<label class="btn small">${obj[key] ? "Replace" : "Upload"}<input type="file" accept="image/*" hidden></label>` +
+      (obj[key] ? `<button class="btn small danger" type="button">Remove</button>` : "");
+    $("input", wrap).onchange = async e => { const f = e.target.files[0]; if (!f) return; obj[key] = await addImage(f); draw(); markDirty(); };
+    const rm = $("button", wrap); if (rm) rm.onclick = () => { obj[key] = ""; draw(); markDirty(); };
+  };
+  draw(); el.appendChild(wrap); return el;
+}
+
+/* Resize to max 1800px and re-encode as JPEG, keep it for upload on save */
+async function addImage(file) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas"); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.86));
+  const safe = file.name.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "image";
+  const path = `media/${Date.now()}-${safe}.jpg`;
+  const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(",")[1]); fr.readAsDataURL(blob); });
+  uploads.set(path, data); previews.set(path, URL.createObjectURL(blob));
+  return path;
+}
+
+/* Any file (PDF, Word, Excel, slides, images) stored as-is, uploaded on save */
+const MAX_MB = 20;
+async function addFile(file) {
+  if (file.size > MAX_MB * 1024 * 1024) { alert(`"${file.name}" is larger than ${MAX_MB} MB. Please compress it or share it as a link instead.`); return null; }
+  const dot = file.name.lastIndexOf(".");
+  const ext = dot > 0 ? file.name.slice(dot).toLowerCase().replace(/[^a-z0-9.]/g, "") : "";
+  const safe = (dot > 0 ? file.name.slice(0, dot) : file.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "file";
+  const path = `media/files/${Date.now()}-${safe}${ext}`;
+  const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(",")[1]); fr.readAsDataURL(file); });
+  uploads.set(path, data);
+  return { name: file.name.replace(/\.[^.]+$/, ""), path, size: file.size };
+}
+const fmtSize = b => !b ? "" : b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`;
+
+function attachments(obj, label = "Attachments") {
+  obj.attachments ||= [];
+  const el = document.createElement("div"); el.className = "f";
+  el.innerHTML = `<label class="f" style="margin:0">${esc(label)} <small>PDF, Word, Excel, slides or images, up to ${MAX_MB} MB each. Or add a link to a file stored elsewhere.</small></label>`;
+  const box = document.createElement("div"); box.className = "list";
+  const draw = () => {
+    box.innerHTML = "";
+    obj.attachments.forEach((a, i) => {
+      const r = document.createElement("div"); r.className = "row2"; r.style.alignItems = "end";
+      const name = text(a, "name", "Display name");
+      const right = document.createElement("div"); right.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap";
+      right.innerHTML = `<span class="hint" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.path || a.url || "")}${a.size ? " · " + fmtSize(a.size) : ""}${uploads.has(a.path) ? " · not saved yet" : ""}</span>
+        <button class="btn small danger" type="button">Remove</button>`;
+      $("button", right).onclick = () => { obj.attachments.splice(i, 1); markDirty(); draw(); };
+      r.append(name, right); box.appendChild(r);
+    });
+    const bar = document.createElement("div"); bar.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+    bar.innerHTML = `<label class="btn small">+ Upload files<input type="file" multiple hidden></label><button class="btn small" type="button">+ Add a link</button>`;
+    $("input", bar).onchange = async e => { for (const f of e.target.files) { const a = await addFile(f); if (a) obj.attachments.push(a); } markDirty(); draw(); };
+    $("button", bar).onclick = () => { const u = prompt("Link to the file (https://…)"); if (!u) return;
+      const n = prompt("Display name", "Document") || "Document"; obj.attachments.push({ name: n, url: u.trim() }); markDirty(); draw(); };
+    box.appendChild(bar);
+  };
+  draw(); el.appendChild(box); return el;
+}
+
+/* A list of items with add / remove / reorder */
+function list(arr, title, blank, fields, itemLabel) {
+  const el = document.createElement("div"); el.className = "list";
+  const draw = () => {
+    el.innerHTML = "";
+    arr.forEach((it, i) => {
+      const box = document.createElement("div"); box.className = "item";
+      const head = document.createElement("div"); head.className = "item-head";
+      head.innerHTML = `<b>${esc(itemLabel(it, i))}</b><div class="tools">
+        <button class="btn small" data-a="up" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+        <button class="btn small" data-a="down" ${i === arr.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+        <button class="btn small danger" data-a="del">Remove</button></div>`;
+      head.querySelectorAll("button").forEach(b => b.onclick = () => {
+        if (b.dataset.a === "del" && !confirm(`Remove "${itemLabel(it, i)}"?`)) return;
+        if (b.dataset.a === "del") arr.splice(i, 1);
+        if (b.dataset.a === "up") [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+        if (b.dataset.a === "down") [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+        markDirty(); draw();
+      });
+      box.appendChild(head); fields(it).forEach(f => box.appendChild(f)); el.appendChild(box);
+    });
+    const add = document.createElement("button"); add.className = "btn"; add.type = "button"; add.textContent = `+ Add ${title}`;
+    add.onclick = () => { arr.push(structuredClone(blank)); markDirty(); draw(); el.lastElementChild.previousElementSibling?.scrollIntoView({ behavior: "smooth", block: "center" }); };
+    el.appendChild(add);
+  };
+  draw(); return el;
+}
+
+function panel(title, sub, children, open = false) {
+  const d = document.createElement("details"); d.className = "panel"; d.open = open;
+  d.innerHTML = `<summary>${esc(title)}<span>${esc(sub)}</span></summary>`;
+  const body = document.createElement("div"); body.className = "body"; children.forEach(c => body.appendChild(c));
+  d.appendChild(body); return d;
+}
+function hint(t) { const p = document.createElement("p"); p.className = "hint"; p.textContent = t; return p; }
+
+function photos() {
+  const el = document.createElement("div");
+  const grid = document.createElement("div"); grid.className = "photos";
+  const g = content.gallery.photos;
+  const draw = () => {
+    grid.innerHTML = "";
+    g.forEach((p, i) => {
+      const d = document.createElement("div"); d.className = "photo" + (p === content.portrait ? " cover" : "");
+      d.innerHTML = `<img src="${imgSrc(p)}" alt="" loading="lazy"><div class="tools">
+        <button data-a="left" title="Move earlier">←</button><button data-a="cover" title="Use as portrait">★</button>
+        <button data-a="del" title="Remove from gallery">✕</button><button data-a="right" title="Move later">→</button></div>`;
+      d.querySelectorAll("button").forEach(b => b.onclick = () => {
+        const a = b.dataset.a;
+        if (a === "del") { if (!confirm("Remove this photo from the gallery?")) return; g.splice(i, 1); }
+        if (a === "left" && i > 0) [g[i - 1], g[i]] = [g[i], g[i - 1]];
+        if (a === "right" && i < g.length - 1) [g[i + 1], g[i]] = [g[i], g[i + 1]];
+        if (a === "cover") content.portrait = p;
+        markDirty(); draw();
+      });
+      grid.appendChild(d);
+    });
+  };
+  const add = document.createElement("label"); add.className = "btn"; add.style.marginTop = "12px";
+  add.innerHTML = `+ Add photos<input type="file" accept="image/*" multiple hidden>`;
+  $("input", add).onchange = async e => { for (const f of e.target.files) g.push(await addImage(f)); markDirty(); draw(); };
+  draw(); el.append(grid, add); return el;
+}
+
+function build() {
+  const c = content;
+  c.profile ||= { heading: "", paragraphs: [] }; c.badge ||= { title: "", text: "" }; c.contact ||= {};
+  c.gallery ||= { title: "", intro: "", photos: [] }; c.note ||= { show: false, heading: "", text: "", signature: "" };
+  for (const k of ["facts", "strengths", "education", "study", "projects", "experience"]) c[k] ||= [];
+  const paras = text({ v: c.profile.paragraphs.join("\n\n") }, "v", "Profile text", { long: true, hint: "Leave an empty line between paragraphs" });
+  $("textarea", paras).oninput = e => { c.profile.paragraphs = e.target.value.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean); markDirty(); };
+  const noteShow = document.createElement("label"); noteShow.className = "check";
+  noteShow.innerHTML = `<input type="checkbox" ${c.note.show ? "checked" : ""}> Show the personal note on the site`;
+  $("input", noteShow).onchange = e => { c.note.show = e.target.checked; markDirty(); };
+
+  const main = $("#main"); main.innerHTML = "";
+  main.append(
+    hint("Edit any section, then press Save changes. The site updates about a minute after saving. Sections with nothing in them are hidden on the site."),
+    panel("Introduction", "name, title, summary, portrait", [
+      row(text(c, "name", "Name"), text(c, "eyebrow", "Small heading", { hint: "e.g. Portfolio · Class of 2026" })),
+      text(c, "title", "Title", { hint: "e.g. General Science Graduate · Chemistry & Mathematics" }),
+      text(c, "summary", "Summary", { long: true }),
+      image(c, "profilePhoto", "Profile photo (headshot)"),
+      hint("A clear, head-and-shoulders photo works best. Until one is added, the site shows her initial in a circle."),
+      image(c, "portrait", "Main portrait (large photo beside the introduction)"),
+      row(text(c.badge, "title", "Badge heading", { hint: "e.g. Graduated" }), text(c.badge, "text", "Badge text", { hint: "e.g. November 2026" }))
+    ], true),
+    panel("Key facts", "the strip under the introduction (up to 4 look best)", [
+      list(c.facts, "fact", { label: "", value: "" }, f => [row(text(f, "label", "Label"), text(f, "value", "Value"))], (f, i) => f.label || `Fact ${i + 1}`)
+    ]),
+    panel("Profile", "about her, and key strengths", [
+      text(c.profile, "heading", "Heading"), paras,
+      list(c.strengths, "strength", { title: "", text: "" }, s => [text(s, "title", "Strength"), text(s, "text", "Description", { long: true })], (s, i) => s.title || `Strength ${i + 1}`)
+    ]),
+    panel("Education", "degrees and certificates", [
+      list(c.education, "education", { label: "Graduated", date: "", degree: "", institution: "", detail: "", description: "", tags: [] }, e => [
+        row(text(e, "degree", "Degree or certificate"), text(e, "institution", "Institution")),
+        row(text(e, "label", "Label", { hint: "e.g. Graduated, or 2022 – 2026" }), text(e, "date", "Date")),
+        text(e, "detail", "Details", { hint: "e.g. Majors: Chemistry & Mathematics" }),
+        text(e, "description", "Description", { long: true }),
+        lines(e, "tags", "Tags", "One per line")
+      ], (e, i) => e.degree || `Education ${i + 1}`)
+    ]),
+    panel("Experience", "internships, attachments, jobs, volunteering", [
+      list(c.experience, "experience", { role: "", organisation: "", period: "", description: "", highlights: [], attachments: [] }, x => [
+        row(text(x, "role", "Role"), text(x, "organisation", "Organisation")),
+        text(x, "period", "Period", { hint: "e.g. Jan – Apr 2026" }),
+        text(x, "description", "Description", { long: true }),
+        lines(x, "highlights", "Highlights", "One achievement per line"),
+        attachments(x, "Attachments (certificates, letters)")
+      ], (x, i) => x.role || `Experience ${i + 1}`)
+    ]),
+    panel("Projects", "research, lab work, reports, anything she is proud of", [
+      list(c.projects, "project", { title: "", period: "", description: "", tags: [], link: "", image: "", attachments: [] }, p => [
+        row(text(p, "title", "Project title"), text(p, "period", "Date or period")),
+        text(p, "description", "Description", { long: true }),
+        lines(p, "tags", "Skills or tools", "One per line"),
+        text(p, "link", "Link (optional)", { type: "url", placeholder: "https://" }),
+        image(p, "image", "Cover image (optional)"),
+        attachments(p, "Attachments (reports, papers, slides, data)")
+      ], (p, i) => p.title || `Project ${i + 1}`)
+    ]),
+    panel("Areas of study", "subjects and topics", [
+      hint("Formulas: write x^{2} for superscript and H_{2} for subscript."),
+      list(c.study, "subject", { title: "", icon: "data", summary: "", items: [], formula: "" }, s => [
+        row(text(s, "title", "Subject"), select(s, "icon", "Icon", [["math", "Mathematics"], ["chem", "Chemistry"], ["physics", "Physics"], ["bio", "Biology"], ["data", "Data / statistics"]])),
+        text(s, "summary", "Summary"), lines(s, "items", "Topics"), text(s, "formula", "Formula (optional)")
+      ], (s, i) => s.title || `Subject ${i + 1}`)
+    ]),
+    panel("Gallery", `${c.gallery.photos.length} photos`, [
+      row(text(c.gallery, "title", "Gallery heading"), text(c.gallery, "intro", "Gallery text")),
+      hint("★ makes a photo the portrait. ← → reorder. ✕ removes it from the gallery."),
+      photos()
+    ]),
+    panel("Contact", "shown only when filled in", [
+      row(text(c.contact, "email", "Email", { type: "email" }), text(c.contact, "phone", "Phone")),
+      row(text(c.contact, "linkedin", "LinkedIn URL", { type: "url" }), text(c.contact, "location", "Location", { hint: "e.g. Nairobi, Kenya" })),
+      text(c.contact, "cv", "CV link (optional)", { type: "url", placeholder: "https://… (e.g. a Google Drive PDF link)" })
+    ]),
+    panel("Personal note", "the message at the end", [
+      noteShow, text(c.note, "heading", "Heading"), text(c.note, "text", "Message", { long: true }), text(c.note, "signature", "Signature")
+    ]),
+    panel("Footer", "", [text(c, "footer", "Footer text")])
+  );
+}
+
+/* ---------- Save ---------- */
+$("#save").onclick = async () => {
+  const btn = $("#save"); btn.disabled = true;
+  try {
+    let n = 0;
+    for (const [path, data] of uploads) {
+      const used = JSON.stringify(content).includes(path);
+      if (!used) { uploads.delete(path); continue; }
+      status(`Uploading file ${++n} of ${uploads.size}…`);
+      await gh(`/contents/${path.split("/").map(encodeURIComponent).join("/")}`, { method: "PUT", body: JSON.stringify({ message: `Add ${path.split("/").pop()}`, content: data }) });
+      uploads.delete(path);
+    }
+    status("Saving…");
+    const res = await gh("/contents/content.json", { method: "PUT", body: JSON.stringify({ message: "Update portfolio content", content: b64(JSON.stringify(content, null, 2) + "\n"), sha }) });
+    sha = res.content.sha; dirty = false;
+    status("Saved. The site updates in about a minute.", "ok");
+  } catch (e) {
+    btn.disabled = false;
+    status(e.status === 409 ? "Someone else changed the site. Reload the page, then make your edits again." : `Not saved: ${e.message}`, "err");
+  }
+};
+$("#logout").onclick = () => { if (dirty && !confirm("Discard unsaved changes?")) return;
+  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); token = null; dirty = false; showLogin(); };
+
+/* ---------- Start ---------- */
+token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
+if (token) load().catch(e => { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); showLogin(e.message); });
+else showLogin();
+</script>
+</body>
+</html>
